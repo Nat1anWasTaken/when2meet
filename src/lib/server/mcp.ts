@@ -331,7 +331,7 @@ const mcpHandler = createMcpHandler(
         return createWhen2MeetServer(userId);
     },
     {
-        legacy: "reject",
+        legacy: "stateless",
         onerror: (error) => console.error("MCP request failed", error)
     }
 );
