@@ -122,7 +122,7 @@ Then add the MCP server with:
 - Authorization URL: `https://when2meet.app/api/auth/oauth2/authorize`
 - Token URL: `https://when2meet.app/api/auth/oauth2/token`
 - Client ID / secret: from the response above
-- Scopes: `events:read events:write events:delete availability:write offline_access` (drop any you don't want Gemini to have, but keep `events:read`)
+- Scopes: `events:read events:write events:delete availability:write offline_access` (`events:read` and `offline_access` are required, because Gemini's **Verify** needs a refresh token; drop any of the others you don't want Gemini to have)
 - **Enable PKCE**: on (required, because `offline_access` needs PKCE)
 - **Use HTTP Basic Authentication**: on (matches `client_secret_basic`)
 
