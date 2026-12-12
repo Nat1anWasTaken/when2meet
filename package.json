@@ -67,6 +67,7 @@
     },
     "dependencies": {
         "@better-auth/cimd": "1.7.1",
+        "@better-auth/core": "1.7.1",
         "@better-auth/mcp": "1.7.1",
         "@better-auth/oauth-provider": "1.7.1",
         "@better-auth/utils": "0.4.2",
