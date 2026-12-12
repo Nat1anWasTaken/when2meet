@@ -75,7 +75,7 @@ The production MCP resource is derived from `BETTER_AUTH_URL` and exposed at:
 https://your-domain.example/mcp
 ```
 
-It supports OAuth 2.1 discovery, Client ID Metadata Documents (CIMD), rate-limited Dynamic Client Registration compatibility, refresh tokens through `offline_access`, and the MCP `2026-07-28` stateless POST protocol. The available tools can list and inspect events, rank meeting times, create or update events, and replace the authorized user's availability. Event deletion and changes to other participants are not exposed.
+It supports OAuth 2.1 discovery, Client ID Metadata Documents (CIMD), rate-limited Dynamic Client Registration compatibility, refresh tokens through `offline_access`, and the MCP `2026-07-28` stateless POST protocol. The available tools can list and inspect events, rank meeting times, create or update events, and replace the authorized user's availability. Agents can also leave an event or delete an event the user organizes; both are marked destructive and require the event's exact name as confirmation. Events are readable as `when2meet://events/{event_id}` resources, and the server offers `plan_meeting`, `fill_my_availability` and `pick_meeting_time` prompts. Changes to other participants are never exposed.
 
 Before deploying:
 

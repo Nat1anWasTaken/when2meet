@@ -1,8 +1,10 @@
 import { auth, MCP_RESOURCE_SCOPES, MCP_RESOURCE_URL } from "$lib/auth";
 import {
     createEventForUser,
+    deleteEventForUser,
     findBestTimes,
     getEventDetail,
+    leaveEvent,
     listMyEvents,
     SchedulingError,
     setMyAvailability,
@@ -12,12 +14,31 @@ import { requireMcpAuth } from "@better-auth/mcp";
 import {
     createMcpHandler,
     McpServer,
+    ResourceNotFoundError,
+    ResourceTemplate,
     type AuthInfo,
     type CallToolResult
 } from "@modelcontextprotocol/server";
 import { z } from "zod";
 
 const eventId = z.string().trim().min(1).describe("The exact event invite ID.");
+const confirmEventName = z
+    .string()
+    .trim()
+    .min(1)
+    .describe(
+        "The event's exact current name, copied from get_event after the user explicitly confirmed this action."
+    );
+const EVENT_RESOURCE_TEMPLATE = "when2meet://events/{event_id}";
+
+function eventResourceUri(id: string) {
+    return `when2meet://events/${encodeURIComponent(id)}`;
+}
+
+function promptMessage(text: string) {
+    return { messages: [{ role: "user" as const, content: { type: "text" as const, text } }] };
+}
+
 const dateTime = z
     .string()
     .datetime({ offset: true })
@@ -66,7 +87,7 @@ function createWhen2MeetServer(userId: string) {
         { name: "When2Meet", version: "1.0.0" },
         {
             instructions:
-                "Manage the authorized user's When2Meet events. An exact invite ID may be used to inspect or join a public event. Read an event before changing it. create_event requires a fresh UUID operation_key and is safe to retry with the same inputs. set_my_availability completely replaces only the authorized user's availability; omitted slots are removed. Event deletion is intentionally unavailable."
+                "Manage the authorized user's When2Meet events. An exact invite ID may be used to inspect or join a public event. Read an event before changing it. create_event requires a fresh UUID operation_key and is safe to retry with the same inputs. set_my_availability completely replaces only the authorized user's availability; omitted slots are removed. leave_event and delete_event are irreversible: before calling them, tell the user exactly which event will be affected and get explicit confirmation, then pass the event's exact name as confirm_event_name. Events are also readable as when2meet://events/{event_id} resources."
         }
     );
 
@@ -317,6 +338,180 @@ function createWhen2MeetServer(userId: string) {
                 return failed(error);
             }
         }
+    );
+
+    server.registerTool(
+        "leave_event",
+        {
+            title: "Leave event",
+            description:
+                "Irreversibly remove the authorized user from an event, deleting their availability. Only affects the authorized user's own participation. Confirm with the user first.",
+            inputSchema: z.object({ event_id: eventId, confirm_event_name: confirmEventName }),
+            annotations: {
+                readOnlyHint: false,
+                destructiveHint: true,
+                idempotentHint: false,
+                openWorldHint: false
+            }
+        },
+        async ({ event_id, confirm_event_name }) => {
+            try {
+                const result = await leaveEvent(userId, event_id, confirm_event_name);
+                return successful(
+                    `${result.displayName} left ${result.event.name}; their availability was removed.`,
+                    { event: result.event, displayName: result.displayName }
+                );
+            } catch (error) {
+                return failed(error);
+            }
+        }
+    );
+
+    server.registerTool(
+        "delete_event",
+        {
+            title: "Delete event",
+            description:
+                "Irreversibly delete an event organized by the authorized user, including every participant's availability. Confirm with the user first.",
+            inputSchema: z.object({ event_id: eventId, confirm_event_name: confirmEventName }),
+            annotations: {
+                readOnlyHint: false,
+                destructiveHint: true,
+                idempotentHint: false,
+                openWorldHint: false
+            }
+        },
+        async ({ event_id, confirm_event_name }) => {
+            try {
+                const result = await deleteEventForUser(userId, event_id, confirm_event_name);
+                return successful(
+                    `Deleted ${result.event.name} and the availability of ${result.removedParticipants} participant${result.removedParticipants === 1 ? "" : "s"}.`,
+                    { event: result.event, removedParticipants: result.removedParticipants }
+                );
+            } catch (error) {
+                return failed(error);
+            }
+        }
+    );
+
+    server.registerResource(
+        "event",
+        new ResourceTemplate(EVENT_RESOURCE_TEMPLATE, {
+            list: async () => {
+                const { items } = await listMyEvents(userId, {
+                    role: "all",
+                    limit: 100,
+                    offset: 0
+                });
+                return {
+                    resources: items.map((item) => ({
+                        uri: eventResourceUri(item.event.id),
+                        name: item.event.name,
+                        mimeType: "application/json",
+                        description: `When2Meet event ${item.event.id}`
+                    }))
+                };
+            }
+        }),
+        {
+            title: "When2Meet event",
+            description:
+                "An event with its participants and their availability. Any public event can be read with its exact invite ID.",
+            mimeType: "application/json"
+        },
+        async (uri, variables) => {
+            const id = String(
+                Array.isArray(variables.event_id) ? variables.event_id[0] : variables.event_id
+            );
+            const detail = await getEventDetail(decodeURIComponent(id), userId).catch(
+                (error: unknown) => {
+                    if (error instanceof SchedulingError && error.status === 404) {
+                        throw new ResourceNotFoundError(uri.href, error.message);
+                    }
+                    throw error;
+                }
+            );
+            return {
+                contents: [
+                    {
+                        uri: uri.href,
+                        mimeType: "application/json",
+                        text: JSON.stringify({
+                            ...detail,
+                            eventUrl: eventUrl(detail.event.id),
+                            inviteUrl: eventUrl(detail.event.id, true)
+                        })
+                    }
+                ]
+            };
+        }
+    );
+
+    server.registerPrompt(
+        "plan_meeting",
+        {
+            title: "Plan a meeting",
+            description: "Create a When2Meet event and get a link to share with attendees.",
+            argsSchema: z.object({
+                topic: z.string().describe("What the meeting is about."),
+                date_range: z
+                    .string()
+                    .describe("When it could happen, e.g. 'next Monday to Friday, 9am-6pm'."),
+                timezone: z
+                    .string()
+                    .optional()
+                    .describe("IANA timezone, e.g. Asia/Taipei. Ask if unknown.")
+            })
+        },
+        ({ topic, date_range, timezone }) =>
+            promptMessage(
+                `Help me schedule "${topic}" with When2Meet. Possible dates: ${date_range}. Timezone: ${timezone ?? "ask me"}.\n\n` +
+                    "1. Convert the date range into available_start and available_end RFC 3339 timestamps in that timezone, show them to me, and confirm.\n" +
+                    "2. Call create_event with a fresh UUID operation_key.\n" +
+                    "3. Give me the inviteUrl to share, and offer to fill in my own availability with set_my_availability."
+            )
+    );
+
+    server.registerPrompt(
+        "fill_my_availability",
+        {
+            title: "Fill in my availability",
+            description: "Turn a plain-language schedule into your availability for an event.",
+            argsSchema: z.object({
+                event_id: z.string().describe("The event invite ID."),
+                availability: z
+                    .string()
+                    .describe("When you are free, e.g. 'weekday evenings after 7pm, not Friday'.")
+            })
+        },
+        ({ event_id, availability }) =>
+            promptMessage(
+                `Fill in my availability for When2Meet event ${event_id}. I am free: ${availability}.\n\n` +
+                    "1. Call get_event to read the event's date range, timezone, and any availability I already entered.\n" +
+                    "2. Translate my description into whole-hour slots inside the event range, interpreted in the event's timezone.\n" +
+                    "3. Show me the slots grouped by day and wait for my confirmation.\n" +
+                    "4. Call set_my_availability with the complete list; it replaces anything I entered before."
+            )
+    );
+
+    server.registerPrompt(
+        "pick_meeting_time",
+        {
+            title: "Pick a meeting time",
+            description: "Summarize who is available and recommend the best meeting slots.",
+            argsSchema: z.object({
+                event_id: z.string().describe("The event invite ID."),
+                duration_hours: z
+                    .string()
+                    .optional()
+                    .describe("Meeting length in hours, default 1.")
+            })
+        },
+        ({ event_id, duration_hours }) =>
+            promptMessage(
+                `Find the best time for When2Meet event ${event_id}, for a ${duration_hours ?? "1"}-hour meeting.\n\n` +
+                    "Call find_best_times, then present the top options in the event's timezone, naming who can and cannot attend each. Recommend one and explain the trade-off."
+            )
     );
 
     return server;

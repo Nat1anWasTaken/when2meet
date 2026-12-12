@@ -84,7 +84,7 @@
                     {/each}
                 </ul>
             </div>
-            <p class="text-xs text-muted-foreground">{m.oauth_no_delete_notice()}</p>
+            <p class="text-xs text-muted-foreground">{m.oauth_safety_notice()}</p>
             {#if error}
                 <p class="text-sm text-destructive" role="alert">{error}</p>
             {/if}

@@ -78,3 +78,17 @@ export function participantCovers(
     }
     return false;
 }
+
+/**
+ * Destructive MCP tools require the caller to echo the event's exact name. Agents
+ * must read the event first and the user sees which event is affected, so a
+ * guessed or mistyped ID cannot silently delete the wrong thing.
+ */
+export function assertConfirmedEventName(actualName: string, confirmation: string) {
+    if (confirmation.trim() !== actualName.trim()) {
+        throw new SchedulingError(
+            "confirmation_mismatch",
+            `confirm_event_name must exactly match the event name "${actualName}". Ask the user to confirm before retrying.`
+        );
+    }
+}
