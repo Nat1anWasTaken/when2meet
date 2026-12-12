@@ -91,7 +91,37 @@ Important migration note: `drizzle/0001_drop_all_tables.sql` is a historical des
 
 ### Connect from ChatGPT
 
-In ChatGPT developer mode, create a custom app and enter `https://when2meet.app/mcp` as the MCP endpoint. Choose OAuth, scan the tools, complete the When2Meet sign-in/consent flow, and create the draft app. OpenAI's current setup guide is available in [Developer mode and MCP apps in ChatGPT](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt).
+Open [chatgpt.com/plugins](https://chatgpt.com/plugins), choose **Add custom MCP server**, enter `https://when2meet.app/mcp`, choose OAuth and complete the When2Meet sign-in/consent flow. Custom MCP servers are currently limited to ChatGPT Business and Enterprise/Edu workspaces on the web. See [Developer mode and MCP apps in ChatGPT](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt).
+
+### Connect from Claude
+
+In Claude, open **Settings → Connectors → Add custom connector** and enter `https://when2meet.app/mcp`. No client ID or secret is needed: Claude registers itself through CIMD or Dynamic Client Registration. See [Add a connector that isn't in the directory](https://claude.com/docs/connectors/custom/remote-mcp).
+
+### Connect from Gemini
+
+Gemini's custom MCP connectors require a pre-registered confidential client. Register one once:
+
+```bash
+curl -X POST https://when2meet.app/api/auth/oauth2/register \
+  -H 'content-type: application/json' \
+  -d '{"client_name":"Gemini","redirect_uris":["https://vertexaisearch.cloud.google.com/oauth-redirect"],"token_endpoint_auth_method":"client_secret_basic","grant_types":["authorization_code","refresh_token"],"response_types":["code"]}'
+```
+
+Then add the MCP server with:
+
+- MCP server URL: `https://when2meet.app/mcp`
+- Authorization URL: `https://when2meet.app/api/auth/oauth2/authorize`
+- Token URL: `https://when2meet.app/api/auth/oauth2/token`
+- Client ID / secret: from the response above
+- Scopes: `events:read events:write availability:write offline_access`
+- **Enable PKCE**: on (required, because `offline_access` needs PKCE)
+- **Use HTTP Basic Authentication**: on (matches `client_secret_basic`)
+
+See [Set up a custom MCP server connection](https://docs.cloud.google.com/gemini-enterprise/client/team/admin/custom-mcp-server).
+
+### Compatibility notes
+
+The endpoint serves both the 2026-07-28 stateless protocol and 2025-era clients (`initialize` handshake, protocol versions 2025-03-26 through 2025-11-25). Authorization requests without an RFC 8707 `resource` parameter default to the `/mcp` resource, so tokens are always audience-bound to it.
 
 ## Contributing
 
