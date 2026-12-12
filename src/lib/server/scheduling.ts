@@ -5,6 +5,7 @@ import { event, mcpOperation, participant } from "$lib/server/db/schema";
 import { preservedEventNames } from "$lib/utils";
 import { and, eq, ilike, ne } from "drizzle-orm";
 import {
+    assertConfirmedEventName,
     normalizeAvailabilitySlots,
     participantCovers,
     SchedulingError,
@@ -386,6 +387,76 @@ export async function setMyAvailability(
         })
         .returning();
     return { participant: created[0], joined: true };
+}
+
+// Destructive operations lock the event row (SELECT ... FOR UPDATE) for the whole
+// transaction, so a concurrent rename or join cannot slip in between confirming the
+// event name and removing data.
+export async function leaveEvent(userId: string, eventId: string, confirmEventName: string) {
+    return db.transaction(async (tx) => {
+        const events = await tx
+            .select()
+            .from(event)
+            .where(eq(event.id, eventId))
+            .limit(1)
+            .for("update");
+        const currentEvent = events[0];
+        if (!currentEvent) {
+            throw new SchedulingError("event_not_found", "Event not found.", 404);
+        }
+        assertConfirmedEventName(currentEvent.name, confirmEventName);
+        const removed = await tx
+            .delete(participant)
+            .where(and(eq(participant.eventId, eventId), eq(participant.userId, userId)))
+            .returning({ id: participant.id, username: participant.username });
+        if (!removed[0]) {
+            throw new SchedulingError(
+                "not_a_participant",
+                "The authorized user is not a participant in this event.",
+                404
+            );
+        }
+        return { event: serializeEvent(currentEvent), displayName: removed[0].username };
+    });
+}
+
+export async function deleteEventForUser(
+    userId: string,
+    eventId: string,
+    confirmEventName: string
+) {
+    return db.transaction(async (tx) => {
+        const records = await tx
+            .select()
+            .from(event)
+            .where(eq(event.id, eventId))
+            .limit(1)
+            .for("update");
+        const existing = records[0];
+        if (!existing || existing.organizerId !== userId) {
+            throw new SchedulingError(
+                "event_not_found_or_forbidden",
+                "The event does not exist or is not organized by the authorized user.",
+                403
+            );
+        }
+        assertConfirmedEventName(existing.name, confirmEventName);
+        const removedParticipants = await tx
+            .delete(participant)
+            .where(eq(participant.eventId, eventId))
+            .returning({ id: participant.id });
+        const deleted = await tx
+            .delete(event)
+            .where(and(eq(event.id, eventId), eq(event.organizerId, userId)))
+            .returning();
+        if (!deleted[0]) {
+            throw new SchedulingError("event_not_found", "Event not found.", 404);
+        }
+        return {
+            event: serializeEvent(deleted[0]),
+            removedParticipants: removedParticipants.length
+        };
+    });
 }
 
 export async function findBestTimes(

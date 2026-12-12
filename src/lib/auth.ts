@@ -16,7 +16,17 @@ import { db } from "./server/db";
 
 export const MCP_RESOURCE_URL = new URL("/mcp", BETTER_AUTH_URL).toString();
 
-export const MCP_RESOURCE_SCOPES = ["events:read", "events:write", "availability:write"] as const;
+export const MCP_RESOURCE_SCOPES = [
+    "events:read",
+    "events:write",
+    "events:delete",
+    "availability:write"
+] as const;
+
+export type McpResourceScope = (typeof MCP_RESOURCE_SCOPES)[number];
+
+/** The minimum a token needs to reach /mcp at all; other scopes unlock individual tools. */
+export const MCP_REQUIRED_SCOPES = ["events:read"] as const satisfies readonly McpResourceScope[];
 
 export const auth = betterAuth({
     baseURL: BETTER_AUTH_URL,

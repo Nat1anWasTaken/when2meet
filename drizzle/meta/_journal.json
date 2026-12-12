@@ -22,6 +22,13 @@
             "when": 1787731200000,
             "tag": "0002_mcp_oauth",
             "breakpoints": true
+        },
+        {
+            "idx": 3,
+            "version": "7",
+            "when": 1797120000000,
+            "tag": "0003_mcp_events_delete_scope",
+            "breakpoints": true
         }
     ]
 }

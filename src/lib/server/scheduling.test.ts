@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { normalizeAvailabilitySlots, participantCovers, SchedulingError } from "./scheduling-core";
+import {
+    assertConfirmedEventName,
+    normalizeAvailabilitySlots,
+    participantCovers,
+    SchedulingError
+} from "./scheduling-core";
 
 const at = (value: string) => new Date(value);
 
@@ -92,5 +97,20 @@ describe("MCP scheduling helpers", () => {
                 candidateEnd
             )
         ).toBe(false);
+    });
+});
+
+describe("assertConfirmedEventName", () => {
+    it("accepts the exact name, ignoring surrounding whitespace", () => {
+        expect(() => assertConfirmedEventName("Team sync", "  Team sync ")).not.toThrow();
+    });
+
+    it("rejects a different or differently cased name", () => {
+        expect(() => assertConfirmedEventName("Team sync", "team sync")).toThrowError(
+            SchedulingError
+        );
+        expect(() => assertConfirmedEventName("Team sync", "Other")).toThrowError(
+            /must exactly match/
+        );
     });
 });
