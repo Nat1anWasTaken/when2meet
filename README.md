@@ -77,10 +77,19 @@ https://your-domain.example/mcp
 
 It supports OAuth 2.1 discovery, Client ID Metadata Documents (CIMD), rate-limited Dynamic Client Registration compatibility, refresh tokens through `offline_access`, and the MCP `2026-07-28` stateless POST protocol. The available tools can list and inspect events, rank meeting times, create or update events, and replace the authorized user's availability. Agents can also leave an event or delete an event the user organizes; both are marked destructive and require the event's exact name as confirmation. Events are readable as `when2meet://events/{event_id}` resources, and the server offers `plan_meeting`, `fill_my_availability` and `pick_meeting_time` prompts. Changes to other participants are never exposed.
 
+Permissions are split into four OAuth scopes, and each tool is only offered when the token carries its scope. On the consent page users can uncheck any of them except `events:read`:
+
+| Scope                    | Unlocks                                                                                |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| `events:read` (required) | `list_my_events`, `get_event`, `find_best_times`, event resources, `pick_meeting_time` |
+| `events:write`           | `create_event`, `update_event`, `plan_meeting`                                         |
+| `events:delete`          | `delete_event`                                                                         |
+| `availability:write`     | `set_my_availability`, `leave_event`, `fill_my_availability`                           |
+
 Before deploying:
 
 1. Set `BETTER_AUTH_URL` to the public HTTPS origin (for production, `https://when2meet.app`).
-2. Apply `drizzle/0002_mcp_oauth.sql` with `pnpm db:migrate` and verify the OAuth tables exist.
+2. Apply `drizzle/0002_mcp_oauth.sql` and `drizzle/0003_mcp_events_delete_scope.sql` with `pnpm db:migrate` and verify the OAuth tables exist. `0003` lets OAuth clients registered before `events:delete` existed request it; without it they get `invalid_scope` when reconnecting.
 3. Confirm these public discovery URLs respond successfully:
     - `/.well-known/oauth-protected-resource/mcp`
     - `/.well-known/oauth-authorization-server/api/auth`
@@ -113,7 +122,7 @@ Then add the MCP server with:
 - Authorization URL: `https://when2meet.app/api/auth/oauth2/authorize`
 - Token URL: `https://when2meet.app/api/auth/oauth2/token`
 - Client ID / secret: from the response above
-- Scopes: `events:read events:write availability:write offline_access`
+- Scopes: `events:read events:write events:delete availability:write offline_access` (drop any you don't want Gemini to have, but keep `events:read`)
 - **Enable PKCE**: on (required, because `offline_access` needs PKCE)
 - **Use HTTP Basic Authentication**: on (matches `client_secret_basic`)
 

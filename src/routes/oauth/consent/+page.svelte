@@ -3,16 +3,20 @@
     import { page } from "$app/state";
     import { Button } from "$lib/components/ui/button";
     import * as Card from "$lib/components/ui/card";
+    import { Checkbox } from "$lib/components/ui/checkbox";
     import { m } from "$lib/paraglide/messages";
     import { onMount } from "svelte";
     import ShieldCheck from "~icons/lucide/shield-check";
 
     const params = page.url.searchParams;
     const clientId = params.get("client_id") ?? "";
-    const scopes = (params.get("scope") ?? "")
-        .split(/\s+/)
-        .filter(Boolean)
-        .filter((scope) => !["openid", "profile", "offline_access"].includes(scope));
+    const requestedScopes = (params.get("scope") ?? "").split(/\s+/).filter(Boolean);
+    const identityScopes = ["openid", "profile", "offline_access"];
+    // Without events:read the connection can do nothing, so it cannot be unchecked.
+    const requiredScopes = ["events:read"];
+    const scopes = requestedScopes.filter((scope) => !identityScopes.includes(scope));
+
+    let declined = $state<string[]>([]);
 
     let clientName = $state("");
     let loading = $state(true);
@@ -22,6 +26,7 @@
     const scopeDescriptions: Record<string, () => string> = {
         "events:read": m.oauth_scope_events_read,
         "events:write": m.oauth_scope_events_write,
+        "events:delete": m.oauth_scope_events_delete,
         "availability:write": m.oauth_scope_availability_write
     };
 
@@ -42,7 +47,7 @@
         error = "";
         const result = await authClient.oauth2.consent({
             accept,
-            scope: params.get("scope") ?? undefined
+            scope: requestedScopes.filter((scope) => !declined.includes(scope)).join(" ")
         });
         if (result.error) {
             error = result.error.message ?? m.oauth_consent_failed();
@@ -77,9 +82,21 @@
                 <p class="mb-3 text-sm font-medium">{m.oauth_permissions_title()}</p>
                 <ul class="space-y-3">
                     {#each scopes as scope (scope)}
-                        <li class="flex gap-3 text-sm">
-                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span>
-                            <span>{scopeDescriptions[scope]?.() ?? scope}</span>
+                        <li class="flex items-start gap-3 text-sm">
+                            <Checkbox
+                                id={`scope-${scope}`}
+                                class="mt-0.5"
+                                checked={!declined.includes(scope)}
+                                disabled={requiredScopes.includes(scope) || submitting}
+                                onCheckedChange={(checked) => {
+                                    declined = checked
+                                        ? declined.filter((item) => item !== scope)
+                                        : [...declined, scope];
+                                }}
+                            />
+                            <label for={`scope-${scope}`} class="leading-5">
+                                {scopeDescriptions[scope]?.() ?? scope}
+                            </label>
                         </li>
                     {/each}
                 </ul>

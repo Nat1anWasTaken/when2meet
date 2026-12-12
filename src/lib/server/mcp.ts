@@ -1,4 +1,4 @@
-import { auth, MCP_RESOURCE_SCOPES, MCP_RESOURCE_URL } from "$lib/auth";
+import { auth, MCP_REQUIRED_SCOPES, MCP_RESOURCE_SCOPES, MCP_RESOURCE_URL } from "$lib/auth";
 import {
     createEventForUser,
     deleteEventForUser,
@@ -82,7 +82,7 @@ function failed(error: unknown): CallToolResult {
     };
 }
 
-function createWhen2MeetServer(userId: string) {
+function createWhen2MeetServer(userId: string, scopes: ReadonlySet<string>) {
     const server = new McpServer(
         { name: "When2Meet", version: "1.0.0" },
         {
@@ -179,220 +179,230 @@ function createWhen2MeetServer(userId: string) {
         }
     );
 
-    server.registerTool(
-        "create_event",
-        {
-            title: "Create event",
-            description:
-                "Create an event. Use a fresh UUID operation_key; retrying the identical request with it is idempotent.",
-            inputSchema: z.object({
-                operation_key: z.string().uuid(),
-                name: z.string().trim().min(1).max(200),
-                organizer_name: z.string().trim().min(1).max(200).optional(),
-                timezone: z
-                    .string()
-                    .trim()
-                    .min(1)
-                    .describe("An IANA timezone such as Asia/Taipei."),
-                available_start: dateTime,
-                available_end: dateTime
-            }),
-            annotations: {
-                readOnlyHint: false,
-                destructiveHint: false,
-                idempotentHint: true,
-                openWorldHint: false
-            }
-        },
-        async (input) => {
-            try {
-                const result = await createEventForUser(userId, {
-                    operationKey: input.operation_key,
-                    name: input.name,
-                    organizerName: input.organizer_name,
-                    timezone: input.timezone,
-                    availableTime: {
-                        startTime: new Date(input.available_start),
-                        endTime: new Date(input.available_end)
-                    }
-                });
-                return successful(
-                    result.replayed
-                        ? `Returned the previously created ${result.event.name}.`
-                        : `Created ${result.event.name}.`,
-                    {
-                        event: result.event,
-                        replayed: result.replayed,
-                        eventUrl: eventUrl(result.event.id),
-                        inviteUrl: eventUrl(result.event.id, true)
-                    }
-                );
-            } catch (error) {
-                return failed(error);
-            }
-        }
-    );
-
-    server.registerTool(
-        "update_event",
-        {
-            title: "Update event",
-            description: "Update an event organized by the authorized user. Read it first.",
-            inputSchema: z
-                .object({
-                    event_id: eventId,
-                    name: z.string().trim().min(1).max(200).optional(),
+    if (scopes.has("events:write")) {
+        server.registerTool(
+            "create_event",
+            {
+                title: "Create event",
+                description:
+                    "Create an event. Use a fresh UUID operation_key; retrying the identical request with it is idempotent.",
+                inputSchema: z.object({
+                    operation_key: z.string().uuid(),
+                    name: z.string().trim().min(1).max(200),
                     organizer_name: z.string().trim().min(1).max(200).optional(),
-                    timezone: z.string().trim().min(1).optional(),
-                    available_time: z
-                        .object({ start: dateTime, end: dateTime })
-                        .optional()
-                        .describe("A complete replacement for the event's available range.")
-                })
-                .refine(
-                    ({ name, organizer_name, timezone, available_time }) =>
-                        name !== undefined ||
-                        organizer_name !== undefined ||
-                        timezone !== undefined ||
-                        available_time !== undefined,
-                    { message: "Provide at least one field to update." }
-                ),
-            annotations: {
-                readOnlyHint: false,
-                destructiveHint: true,
-                idempotentHint: true,
-                openWorldHint: false
+                    timezone: z
+                        .string()
+                        .trim()
+                        .min(1)
+                        .describe("An IANA timezone such as Asia/Taipei."),
+                    available_start: dateTime,
+                    available_end: dateTime
+                }),
+                annotations: {
+                    readOnlyHint: false,
+                    destructiveHint: false,
+                    idempotentHint: true,
+                    openWorldHint: false
+                }
+            },
+            async (input) => {
+                try {
+                    const result = await createEventForUser(userId, {
+                        operationKey: input.operation_key,
+                        name: input.name,
+                        organizerName: input.organizer_name,
+                        timezone: input.timezone,
+                        availableTime: {
+                            startTime: new Date(input.available_start),
+                            endTime: new Date(input.available_end)
+                        }
+                    });
+                    return successful(
+                        result.replayed
+                            ? `Returned the previously created ${result.event.name}.`
+                            : `Created ${result.event.name}.`,
+                        {
+                            event: result.event,
+                            replayed: result.replayed,
+                            eventUrl: eventUrl(result.event.id),
+                            inviteUrl: eventUrl(result.event.id, true)
+                        }
+                    );
+                } catch (error) {
+                    return failed(error);
+                }
             }
-        },
-        async ({ event_id, name, organizer_name, timezone, available_time }) => {
-            try {
-                const updated = await updateEventForUser(userId, event_id, {
-                    name,
-                    organizerName: organizer_name,
-                    timezone,
-                    availableTime: available_time
-                        ? {
-                              startTime: new Date(available_time.start),
-                              endTime: new Date(available_time.end)
-                          }
-                        : undefined
-                });
-                return successful(`Updated ${updated.name}.`, {
-                    event: updated,
-                    eventUrl: eventUrl(event_id),
-                    inviteUrl: eventUrl(event_id, true)
-                });
-            } catch (error) {
-                return failed(error);
-            }
-        }
-    );
+        );
+    }
 
-    server.registerTool(
-        "set_my_availability",
-        {
-            title: "Set my availability",
-            description:
-                "Join an event if needed and completely replace only the authorized user's availability. Omitted slots become unavailable; an empty array clears all availability.",
-            inputSchema: z.object({
-                event_id: eventId,
-                display_name: z.string().trim().min(1).max(200).optional(),
-                slots: z.array(z.object({ start_time: dateTime, end_time: dateTime })).max(500)
-            }),
-            annotations: {
-                readOnlyHint: false,
-                destructiveHint: true,
-                idempotentHint: true,
-                openWorldHint: false
-            }
-        },
-        async ({ event_id, display_name, slots }) => {
-            try {
-                const result = await setMyAvailability(userId, {
-                    eventId: event_id,
-                    displayName: display_name,
-                    slots: slots.map((slot) => ({
-                        startTime: new Date(slot.start_time),
-                        endTime: new Date(slot.end_time)
-                    }))
-                });
-                const serializedParticipant = {
-                    id: result.participant.id,
-                    eventId: result.participant.eventId,
-                    displayName: result.participant.username,
-                    timeSelection: result.participant.timeSelection.map((slot) => ({
-                        startTime: slot.startTime.toISOString(),
-                        endTime: slot.endTime.toISOString()
-                    }))
-                };
-                return successful(
-                    `${result.joined ? "Joined the event and set" : "Replaced"} availability for ${serializedParticipant.displayName}.`,
-                    {
-                        joined: result.joined,
-                        participant: serializedParticipant,
+    if (scopes.has("events:write")) {
+        server.registerTool(
+            "update_event",
+            {
+                title: "Update event",
+                description: "Update an event organized by the authorized user. Read it first.",
+                inputSchema: z
+                    .object({
+                        event_id: eventId,
+                        name: z.string().trim().min(1).max(200).optional(),
+                        organizer_name: z.string().trim().min(1).max(200).optional(),
+                        timezone: z.string().trim().min(1).optional(),
+                        available_time: z
+                            .object({ start: dateTime, end: dateTime })
+                            .optional()
+                            .describe("A complete replacement for the event's available range.")
+                    })
+                    .refine(
+                        ({ name, organizer_name, timezone, available_time }) =>
+                            name !== undefined ||
+                            organizer_name !== undefined ||
+                            timezone !== undefined ||
+                            available_time !== undefined,
+                        { message: "Provide at least one field to update." }
+                    ),
+                annotations: {
+                    readOnlyHint: false,
+                    destructiveHint: true,
+                    idempotentHint: true,
+                    openWorldHint: false
+                }
+            },
+            async ({ event_id, name, organizer_name, timezone, available_time }) => {
+                try {
+                    const updated = await updateEventForUser(userId, event_id, {
+                        name,
+                        organizerName: organizer_name,
+                        timezone,
+                        availableTime: available_time
+                            ? {
+                                  startTime: new Date(available_time.start),
+                                  endTime: new Date(available_time.end)
+                              }
+                            : undefined
+                    });
+                    return successful(`Updated ${updated.name}.`, {
+                        event: updated,
                         eventUrl: eventUrl(event_id),
                         inviteUrl: eventUrl(event_id, true)
-                    }
-                );
-            } catch (error) {
-                return failed(error);
+                    });
+                } catch (error) {
+                    return failed(error);
+                }
             }
-        }
-    );
+        );
+    }
 
-    server.registerTool(
-        "leave_event",
-        {
-            title: "Leave event",
-            description:
-                "Irreversibly remove the authorized user from an event, deleting their availability. Only affects the authorized user's own participation. Confirm with the user first.",
-            inputSchema: z.object({ event_id: eventId, confirm_event_name: confirmEventName }),
-            annotations: {
-                readOnlyHint: false,
-                destructiveHint: true,
-                idempotentHint: false,
-                openWorldHint: false
+    if (scopes.has("availability:write")) {
+        server.registerTool(
+            "set_my_availability",
+            {
+                title: "Set my availability",
+                description:
+                    "Join an event if needed and completely replace only the authorized user's availability. Omitted slots become unavailable; an empty array clears all availability.",
+                inputSchema: z.object({
+                    event_id: eventId,
+                    display_name: z.string().trim().min(1).max(200).optional(),
+                    slots: z.array(z.object({ start_time: dateTime, end_time: dateTime })).max(500)
+                }),
+                annotations: {
+                    readOnlyHint: false,
+                    destructiveHint: true,
+                    idempotentHint: true,
+                    openWorldHint: false
+                }
+            },
+            async ({ event_id, display_name, slots }) => {
+                try {
+                    const result = await setMyAvailability(userId, {
+                        eventId: event_id,
+                        displayName: display_name,
+                        slots: slots.map((slot) => ({
+                            startTime: new Date(slot.start_time),
+                            endTime: new Date(slot.end_time)
+                        }))
+                    });
+                    const serializedParticipant = {
+                        id: result.participant.id,
+                        eventId: result.participant.eventId,
+                        displayName: result.participant.username,
+                        timeSelection: result.participant.timeSelection.map((slot) => ({
+                            startTime: slot.startTime.toISOString(),
+                            endTime: slot.endTime.toISOString()
+                        }))
+                    };
+                    return successful(
+                        `${result.joined ? "Joined the event and set" : "Replaced"} availability for ${serializedParticipant.displayName}.`,
+                        {
+                            joined: result.joined,
+                            participant: serializedParticipant,
+                            eventUrl: eventUrl(event_id),
+                            inviteUrl: eventUrl(event_id, true)
+                        }
+                    );
+                } catch (error) {
+                    return failed(error);
+                }
             }
-        },
-        async ({ event_id, confirm_event_name }) => {
-            try {
-                const result = await leaveEvent(userId, event_id, confirm_event_name);
-                return successful(
-                    `${result.displayName} left ${result.event.name}; their availability was removed.`,
-                    { event: result.event, displayName: result.displayName }
-                );
-            } catch (error) {
-                return failed(error);
-            }
-        }
-    );
+        );
+    }
 
-    server.registerTool(
-        "delete_event",
-        {
-            title: "Delete event",
-            description:
-                "Irreversibly delete an event organized by the authorized user, including every participant's availability. Confirm with the user first.",
-            inputSchema: z.object({ event_id: eventId, confirm_event_name: confirmEventName }),
-            annotations: {
-                readOnlyHint: false,
-                destructiveHint: true,
-                idempotentHint: false,
-                openWorldHint: false
+    if (scopes.has("availability:write")) {
+        server.registerTool(
+            "leave_event",
+            {
+                title: "Leave event",
+                description:
+                    "Irreversibly remove the authorized user from an event, deleting their availability. Only affects the authorized user's own participation. Confirm with the user first.",
+                inputSchema: z.object({ event_id: eventId, confirm_event_name: confirmEventName }),
+                annotations: {
+                    readOnlyHint: false,
+                    destructiveHint: true,
+                    idempotentHint: false,
+                    openWorldHint: false
+                }
+            },
+            async ({ event_id, confirm_event_name }) => {
+                try {
+                    const result = await leaveEvent(userId, event_id, confirm_event_name);
+                    return successful(
+                        `${result.displayName} left ${result.event.name}; their availability was removed.`,
+                        { event: result.event, displayName: result.displayName }
+                    );
+                } catch (error) {
+                    return failed(error);
+                }
             }
-        },
-        async ({ event_id, confirm_event_name }) => {
-            try {
-                const result = await deleteEventForUser(userId, event_id, confirm_event_name);
-                return successful(
-                    `Deleted ${result.event.name} and the availability of ${result.removedParticipants} participant${result.removedParticipants === 1 ? "" : "s"}.`,
-                    { event: result.event, removedParticipants: result.removedParticipants }
-                );
-            } catch (error) {
-                return failed(error);
+        );
+    }
+
+    if (scopes.has("events:delete")) {
+        server.registerTool(
+            "delete_event",
+            {
+                title: "Delete event",
+                description:
+                    "Irreversibly delete an event organized by the authorized user, including every participant's availability. Confirm with the user first.",
+                inputSchema: z.object({ event_id: eventId, confirm_event_name: confirmEventName }),
+                annotations: {
+                    readOnlyHint: false,
+                    destructiveHint: true,
+                    idempotentHint: false,
+                    openWorldHint: false
+                }
+            },
+            async ({ event_id, confirm_event_name }) => {
+                try {
+                    const result = await deleteEventForUser(userId, event_id, confirm_event_name);
+                    return successful(
+                        `Deleted ${result.event.name} and the availability of ${result.removedParticipants} participant${result.removedParticipants === 1 ? "" : "s"}.`,
+                        { event: result.event, removedParticipants: result.removedParticipants }
+                    );
+                } catch (error) {
+                    return failed(error);
+                }
             }
-        }
-    );
+        );
+    }
 
     server.registerResource(
         "event",
@@ -447,52 +457,58 @@ function createWhen2MeetServer(userId: string) {
         }
     );
 
-    server.registerPrompt(
-        "plan_meeting",
-        {
-            title: "Plan a meeting",
-            description: "Create a When2Meet event and get a link to share with attendees.",
-            argsSchema: z.object({
-                topic: z.string().describe("What the meeting is about."),
-                date_range: z
-                    .string()
-                    .describe("When it could happen, e.g. 'next Monday to Friday, 9am-6pm'."),
-                timezone: z
-                    .string()
-                    .optional()
-                    .describe("IANA timezone, e.g. Asia/Taipei. Ask if unknown.")
-            })
-        },
-        ({ topic, date_range, timezone }) =>
-            promptMessage(
-                `Help me schedule "${topic}" with When2Meet. Possible dates: ${date_range}. Timezone: ${timezone ?? "ask me"}.\n\n` +
-                    "1. Convert the date range into available_start and available_end RFC 3339 timestamps in that timezone, show them to me, and confirm.\n" +
-                    "2. Call create_event with a fresh UUID operation_key.\n" +
-                    "3. Give me the inviteUrl to share, and offer to fill in my own availability with set_my_availability."
-            )
-    );
+    if (scopes.has("events:write")) {
+        server.registerPrompt(
+            "plan_meeting",
+            {
+                title: "Plan a meeting",
+                description: "Create a When2Meet event and get a link to share with attendees.",
+                argsSchema: z.object({
+                    topic: z.string().describe("What the meeting is about."),
+                    date_range: z
+                        .string()
+                        .describe("When it could happen, e.g. 'next Monday to Friday, 9am-6pm'."),
+                    timezone: z
+                        .string()
+                        .optional()
+                        .describe("IANA timezone, e.g. Asia/Taipei. Ask if unknown.")
+                })
+            },
+            ({ topic, date_range, timezone }) =>
+                promptMessage(
+                    `Help me schedule "${topic}" with When2Meet. Possible dates: ${date_range}. Timezone: ${timezone ?? "ask me"}.\n\n` +
+                        "1. Convert the date range into available_start and available_end RFC 3339 timestamps in that timezone, show them to me, and confirm.\n" +
+                        "2. Call create_event with a fresh UUID operation_key.\n" +
+                        "3. Give me the inviteUrl to share, and offer to fill in my own availability with set_my_availability."
+                )
+        );
+    }
 
-    server.registerPrompt(
-        "fill_my_availability",
-        {
-            title: "Fill in my availability",
-            description: "Turn a plain-language schedule into your availability for an event.",
-            argsSchema: z.object({
-                event_id: z.string().describe("The event invite ID."),
-                availability: z
-                    .string()
-                    .describe("When you are free, e.g. 'weekday evenings after 7pm, not Friday'.")
-            })
-        },
-        ({ event_id, availability }) =>
-            promptMessage(
-                `Fill in my availability for When2Meet event ${event_id}. I am free: ${availability}.\n\n` +
-                    "1. Call get_event to read the event's date range, timezone, and any availability I already entered.\n" +
-                    "2. Translate my description into whole-hour slots inside the event range, interpreted in the event's timezone.\n" +
-                    "3. Show me the slots grouped by day and wait for my confirmation.\n" +
-                    "4. Call set_my_availability with the complete list; it replaces anything I entered before."
-            )
-    );
+    if (scopes.has("availability:write")) {
+        server.registerPrompt(
+            "fill_my_availability",
+            {
+                title: "Fill in my availability",
+                description: "Turn a plain-language schedule into your availability for an event.",
+                argsSchema: z.object({
+                    event_id: z.string().describe("The event invite ID."),
+                    availability: z
+                        .string()
+                        .describe(
+                            "When you are free, e.g. 'weekday evenings after 7pm, not Friday'."
+                        )
+                })
+            },
+            ({ event_id, availability }) =>
+                promptMessage(
+                    `Fill in my availability for When2Meet event ${event_id}. I am free: ${availability}.\n\n` +
+                        "1. Call get_event to read the event's date range, timezone, and any availability I already entered.\n" +
+                        "2. Translate my description into whole-hour slots inside the event range, interpreted in the event's timezone.\n" +
+                        "3. Show me the slots grouped by day and wait for my confirmation.\n" +
+                        "4. Call set_my_availability with the complete list; it replaces anything I entered before."
+                )
+        );
+    }
 
     server.registerPrompt(
         "pick_meeting_time",
@@ -523,7 +539,7 @@ const mcpHandler = createMcpHandler(
         if (typeof userId !== "string" || !userId) {
             throw new Error("Authenticated MCP request is missing its user subject.");
         }
-        return createWhen2MeetServer(userId);
+        return createWhen2MeetServer(userId, new Set(authInfo?.scopes ?? []));
     },
     {
         legacy: "stateless",
@@ -554,7 +570,7 @@ export const handleMcpRequest = requireMcpAuth(
     },
     {
         resource: MCP_RESOURCE_URL,
-        requiredScopes: MCP_RESOURCE_SCOPES,
+        requiredScopes: MCP_REQUIRED_SCOPES,
         challengeScopes: MCP_RESOURCE_SCOPES
     }
 );
