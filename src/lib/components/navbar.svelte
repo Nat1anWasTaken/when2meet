@@ -9,6 +9,7 @@
     import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
     import Menu from "~icons/lucide/menu";
     import Languages from "~icons/lucide/languages";
+    import Sparkles from "~icons/lucide/sparkles";
     import Info from "~icons/lucide/info";
     import Sun from "~icons/lucide/sun";
     import Moon from "~icons/lucide/moon";
@@ -40,6 +41,7 @@
                 </a>
             </h1>
             <a href={localizeHref("/about")} class="hidden md:block">{m.nav_about()}</a>
+            <a href={localizeHref("/ai")} class="hidden md:block">{m.nav_ai()}</a>
         </div>
 
         <!-- Desktop Menu -->
@@ -67,6 +69,10 @@
                     <DropdownMenu.Item onclick={() => goto(localizeHref("/about"))}>
                         <Info class="mr-2 h-4 w-4" />
                         {m.nav_about()}
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item onclick={() => goto(localizeHref("/ai"))}>
+                        <Sparkles class="mr-2 h-4 w-4" />
+                        {m.nav_ai()}
                     </DropdownMenu.Item>
                     <DropdownMenu.Item
                         onclick={() =>

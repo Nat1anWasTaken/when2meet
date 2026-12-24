@@ -2,6 +2,8 @@
     import NewEventDialog from "$lib/components/new-event-dialog.svelte";
     import Button from "$lib/components/ui/button/button.svelte";
     import { m } from "$lib/paraglide/messages";
+    import { localizeHref } from "$lib/paraglide/runtime";
+    import Sparkles from "~icons/lucide/sparkles";
 </script>
 
 <svelte:head>
@@ -49,5 +51,9 @@
                 <Button size="lg">{m.home_organize_new_event()}</Button>
             </NewEventDialog>
         </div>
+        <Button variant="link" class="mt-4 text-muted-foreground" href={localizeHref("/ai")}>
+            <Sparkles />
+            {m.home_ai_link()}
+        </Button>
     </div>
 </section>

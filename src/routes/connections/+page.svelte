@@ -4,6 +4,7 @@
     import { Button } from "$lib/components/ui/button";
     import * as Card from "$lib/components/ui/card";
     import { m } from "$lib/paraglide/messages";
+    import { localizeHref } from "$lib/paraglide/runtime";
     import { onMount } from "svelte";
     import { toast } from "svelte-sonner";
     import Cable from "~icons/lucide/cable";
@@ -97,6 +98,9 @@
                 <p class="mt-1 text-sm text-muted-foreground">
                     {m.connections_empty_description()}
                 </p>
+                <Button class="mt-4" variant="outline" href={localizeHref("/ai")}>
+                    {m.connections_connect_ai()}
+                </Button>
             </Card.Content>
         </Card.Root>
     {:else}
