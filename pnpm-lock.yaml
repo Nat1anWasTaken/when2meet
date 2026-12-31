@@ -10,16 +10,16 @@ importers:
     dependencies:
       '@better-auth/cimd':
         specifier: 1.7.1
-        version: 1.7.1(911b120f3aff7e800d26b10c7c6b2789)
+        version: 1.7.1(1f650ea4dda88010069aa6808d9b1f54)
       '@better-auth/core':
         specifier: 1.7.1
         version: 1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2)
       '@better-auth/mcp':
         specifier: 1.7.1
-        version: 1.7.1(3fefef5f46cffc2576c716ccaf986748)
+        version: 1.7.1(4fcc924f5d3ecb0ee9343204cfb0f1ca)
       '@better-auth/oauth-provider':
         specifier: 1.7.1
-        version: 1.7.1(3fefef5f46cffc2576c716ccaf986748)
+        version: 1.7.1(4fcc924f5d3ecb0ee9343204cfb0f1ca)
       '@better-auth/utils':
         specifier: 0.4.2
         version: 0.4.2
@@ -34,7 +34,7 @@ importers:
         version: 1.9.1
       '@prisma/client':
         specifier: ^6.13.0
-        version: 6.19.0(typescript@5.9.3)
+        version: 6.19.3(typescript@5.9.3)
       '@takumi-rs/helpers':
         specifier: ^0.52.0
         version: 0.52.2
@@ -49,13 +49,13 @@ importers:
         version: 0.8.5
       better-auth:
         specifier: 1.7.1
-        version: 1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6))
+        version: 1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6))
       drizzle-orm:
         specifier: ^0.45.2
-        version: 0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7)
+        version: 0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7)
       drizzle-zod:
         specifier: ^0.8.3
-        version: 0.8.3(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(zod@4.4.3)
+        version: 0.8.3(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(zod@4.4.3)
       mode-watcher:
         specifier: ^1.1.0
         version: 1.1.0(svelte@5.43.12)
@@ -1156,8 +1156,8 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@prisma/client@6.19.0':
-    resolution: {integrity: sha512-QXFT+N/bva/QI2qoXmjBzL7D6aliPffIwP+81AdTGq0FXDoLxLkWivGMawG8iM5B9BKfxLIXxfWWAF6wbuJU6g==}
+  '@prisma/client@6.19.3':
+    resolution: {integrity: sha512-mKq3jQFhjvko5LTJFHGilsuQs+W+T3Gm451NzuTDGQxwCzwXHYnIu2zGkRoW+Exq3Rob7yp2MfzSrdIiZVhrBg==}
     engines: {node: '>=18.18'}
     peerDependencies:
       prisma: '*'
@@ -3636,11 +3636,11 @@ snapshots:
 
   '@antfu/utils@9.3.0': {}
 
-  '@better-auth/cimd@1.7.1(911b120f3aff7e800d26b10c7c6b2789)':
+  '@better-auth/cimd@1.7.1(1f650ea4dda88010069aa6808d9b1f54)':
     dependencies:
       '@better-auth/core': 1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2)
-      '@better-auth/oauth-provider': 1.7.1(3fefef5f46cffc2576c716ccaf986748)
-      better-auth: 1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6))
+      '@better-auth/oauth-provider': 1.7.1(4fcc924f5d3ecb0ee9343204cfb0f1ca)
+      better-auth: 1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6))
       better-call: 1.4.0(zod@4.4.3)
 
   '@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2)':
@@ -3658,12 +3658,12 @@ snapshots:
       '@cloudflare/workers-types': 5.20261217.1
       '@opentelemetry/api': 1.9.1
 
-  '@better-auth/drizzle-adapter@1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))':
+  '@better-auth/drizzle-adapter@1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))':
     dependencies:
       '@better-auth/core': 1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2)
       '@better-auth/utils': 0.4.2
     optionalDependencies:
-      drizzle-orm: 0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7)
+      drizzle-orm: 0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7)
 
   '@better-auth/kysely-adapter@1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(kysely@0.29.5)':
     dependencies:
@@ -3672,11 +3672,11 @@ snapshots:
     optionalDependencies:
       kysely: 0.29.5
 
-  '@better-auth/mcp@1.7.1(3fefef5f46cffc2576c716ccaf986748)':
+  '@better-auth/mcp@1.7.1(4fcc924f5d3ecb0ee9343204cfb0f1ca)':
     dependencies:
       '@better-auth/core': 1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2)
-      '@better-auth/oauth-provider': 1.7.1(3fefef5f46cffc2576c716ccaf986748)
-      better-auth: 1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6))
+      '@better-auth/oauth-provider': 1.7.1(4fcc924f5d3ecb0ee9343204cfb0f1ca)
+      better-auth: 1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6))
       better-call: 1.4.0(zod@4.4.3)
       jose: 6.2.10
     transitivePeerDependencies:
@@ -3693,22 +3693,22 @@ snapshots:
       '@better-auth/core': 1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2)
       '@better-auth/utils': 0.4.2
 
-  '@better-auth/oauth-provider@1.7.1(3fefef5f46cffc2576c716ccaf986748)':
+  '@better-auth/oauth-provider@1.7.1(4fcc924f5d3ecb0ee9343204cfb0f1ca)':
     dependencies:
       '@better-auth/core': 1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2)
       '@better-auth/utils': 0.4.2
       '@better-fetch/fetch': 1.3.1
-      better-auth: 1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6))
+      better-auth: 1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6))
       better-call: 1.4.0(zod@4.4.3)
       jose: 6.2.10
       zod: 4.4.3
 
-  '@better-auth/prisma-adapter@1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(@prisma/client@6.19.0(typescript@5.9.3))':
+  '@better-auth/prisma-adapter@1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(@prisma/client@6.19.3(typescript@5.9.3))':
     dependencies:
       '@better-auth/core': 1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2)
       '@better-auth/utils': 0.4.2
     optionalDependencies:
-      '@prisma/client': 6.19.0(typescript@5.9.3)
+      '@prisma/client': 6.19.3(typescript@5.9.3)
 
   '@better-auth/telemetry@1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)':
     dependencies:
@@ -4327,7 +4327,7 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@prisma/client@6.19.0(typescript@5.9.3)':
+  '@prisma/client@6.19.3(typescript@5.9.3)':
     optionalDependencies:
       typescript: 5.9.3
 
@@ -4930,14 +4930,14 @@ snapshots:
 
   base64-js@0.0.8: {}
 
-  better-auth@1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6)):
+  better-auth@1.7.1(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(drizzle-kit@0.31.10)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(svelte@5.43.12)(vitest@3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6)):
     dependencies:
       '@better-auth/core': 1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2)
-      '@better-auth/drizzle-adapter': 1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))
+      '@better-auth/drizzle-adapter': 1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))
       '@better-auth/kysely-adapter': 1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(kysely@0.29.5)
       '@better-auth/memory-adapter': 1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)
       '@better-auth/mongo-adapter': 1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)
-      '@better-auth/prisma-adapter': 1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(@prisma/client@6.19.0(typescript@5.9.3))
+      '@better-auth/prisma-adapter': 1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(@prisma/client@6.19.3(typescript@5.9.3))
       '@better-auth/telemetry': 1.7.1(@better-auth/core@1.7.1(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(better-call@1.4.0(zod@4.4.3))(jose@6.2.10)(kysely@0.29.5)(nanostores@1.5.2))(@better-auth/utils@0.4.2)(@better-fetch/fetch@1.3.1)
       '@better-auth/utils': 0.4.2
       '@better-fetch/fetch': 1.3.1
@@ -4950,10 +4950,10 @@ snapshots:
       nanostores: 1.5.2
       zod: 4.4.3
     optionalDependencies:
-      '@prisma/client': 6.19.0(typescript@5.9.3)
+      '@prisma/client': 6.19.3(typescript@5.9.3)
       '@sveltejs/kit': 2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6))
       drizzle-kit: 0.31.10
-      drizzle-orm: 0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7)
+      drizzle-orm: 0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7)
       svelte: 5.43.12
       vitest: 3.2.7(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(supports-color@7.2.0)(tsx@4.20.6)
     transitivePeerDependencies:
@@ -5179,17 +5179,17 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.23.12
 
-  drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7):
+  drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7):
     optionalDependencies:
       '@cloudflare/workers-types': 5.20261217.1
       '@opentelemetry/api': 1.9.1
-      '@prisma/client': 6.19.0(typescript@5.9.3)
+      '@prisma/client': 6.19.3(typescript@5.9.3)
       kysely: 0.29.5
       postgres: 3.4.7
 
-  drizzle-zod@0.8.3(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(zod@4.4.3):
+  drizzle-zod@0.8.3(drizzle-orm@0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7))(zod@4.4.3):
     dependencies:
-      drizzle-orm: 0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.0(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7)
+      drizzle-orm: 0.45.2(@cloudflare/workers-types@5.20261217.1)(@opentelemetry/api@1.9.1)(@prisma/client@6.19.3(typescript@5.9.3))(kysely@0.29.5)(postgres@3.4.7)
       zod: 4.4.3
 
   dunder-proto@1.0.1:
@@ -6001,7 +6001,7 @@ snapshots:
 
   prisma-zod-generator@1.32.1(supports-color@7.2.0)(typescript@5.9.3)(zod@4.4.3):
     dependencies:
-      '@prisma/client': 6.19.0(typescript@5.9.3)
+      '@prisma/client': 6.19.3(typescript@5.9.3)
       '@prisma/generator-helper': 6.19.0
       '@prisma/internals': 6.19.0(typescript@5.9.3)
       '@types/cors': 2.8.19
