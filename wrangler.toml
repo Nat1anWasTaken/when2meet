@@ -3,6 +3,11 @@ compatibility_date = "2026-12-31"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = ".svelte-kit/cloudflare"
 
+[vars]
+BETTER_AUTH_URL = "https://when2meet.app"
+GOOGLE_CLIENT_ID = "1095522267966-een39rjjkii2j8h3is5jlepu2dqvb1gp.apps.googleusercontent.com"
+GITHUB_CLIENT_ID = "Ov23liiVAruRIAir1QJz"
+
 [[hyperdrive]]
 binding = "HYPERDRIVE"
 id = "8bccdd0a3b844838815ba866430c16d4"
