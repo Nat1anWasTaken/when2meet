@@ -67,6 +67,25 @@ pnpm dev
 
 Visit `http://localhost:5173` to see the application running.
 
+## Deploying to Cloudflare Pages
+
+The app uses `@sveltejs/adapter-cloudflare` and is configured for Cloudflare Pages via `wrangler.toml`:
+
+- Build command: `pnpm build`
+- Build output directory: `.svelte-kit/cloudflare`
+- Compatibility flags: `nodejs_compat`
+
+Set the same environment variables listed above on the Pages project for both Production and Preview, with `BETTER_AUTH_URL` set to the public URL (for example `https://when2meet.app`). Runtime secrets are read with `$env/dynamic/private`, so they do not need to be present at build time.
+
+To test the built Worker locally with Wrangler, create `.dev.vars` with the same variables (suitable for local testing) and run:
+
+```bash
+pnpm build
+pnpm exec wrangler pages dev .svelte-kit/cloudflare
+```
+
+The database client is created per request, so each Cloudflare Workers isolate connects to PostgreSQL on demand.
+
 ## Public MCP server
 
 The production MCP resource is derived from `BETTER_AUTH_URL` and exposed at:

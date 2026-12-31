@@ -1,6 +1,5 @@
 import { Buffer } from "node:buffer";
-import init, { Renderer } from "@takumi-rs/wasm";
-import wasmUrl from "@takumi-rs/wasm/takumi_wasm_bg.wasm?url";
+import { Renderer } from "@takumi-rs/wasm";
 import { error } from "@sveltejs/kit";
 import { eq } from "drizzle-orm";
 import {
@@ -10,6 +9,7 @@ import {
     type EventOgParticipant
 } from "$lib/og/event-og-card";
 import { db } from "$lib/server/db";
+import { initTakumiWasm } from "$lib/server/takumi-wasm";
 import { user } from "$lib/server/db/auth-schema";
 import { event, participant } from "$lib/server/db/schema";
 import type { RequestHandler } from "./$types";
@@ -23,7 +23,7 @@ type ParticipantRecord = {
     } | null;
 };
 
-const LOCAL_FONT_URL = "/fonts/NotoSansCJK-VF.otf";
+const LOCAL_FONT_URL = "/fonts/NotoSansCJK-VF.woff2";
 
 let rendererPromise: Promise<Renderer> | null = null;
 let fontBinaryPromise: Promise<Uint8Array> | null = null;
@@ -40,8 +40,7 @@ function getRenderer(fetchFn: typeof fetch, origin: string): Promise<Renderer> {
 }
 
 async function initializeRenderer(fetchFn: typeof fetch, origin: string): Promise<Renderer> {
-    const wasmResource = new URL(wasmUrl, origin).toString();
-    await init(wasmResource);
+    await initTakumiWasm(origin);
     const renderer = new Renderer();
     await registerFonts(renderer, fetchFn, origin);
     return renderer;

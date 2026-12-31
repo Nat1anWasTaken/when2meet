@@ -4,6 +4,7 @@ import { paraglideMiddleware } from "$lib/paraglide/server";
 import { auth, MCP_RESOURCE_URL } from "$lib/auth";
 import { svelteKitHandler } from "better-auth/svelte-kit";
 import { building } from "$app/environment";
+import { createRequestDatabase, runWithDatabase } from "$lib/server/db";
 
 const AUTHORIZE_PATH = "/api/auth/oauth2/authorize";
 
@@ -57,4 +58,22 @@ const handleParaglide: Handle = ({ event, resolve }) =>
         });
     });
 
-export const handle = sequence(originalHandle, handleParaglide);
+const handleDatabase: Handle = async ({ event, resolve }) => {
+    const connection = createRequestDatabase();
+
+    try {
+        return await runWithDatabase(connection.db, () => resolve(event));
+    } finally {
+        const closing = connection.close().catch((error) => {
+            console.error("Failed to close database connection", error);
+        });
+
+        if (event.platform?.ctx) {
+            event.platform.ctx.waitUntil(closing);
+        } else {
+            await closing;
+        }
+    }
+};
+
+export const handle = sequence(handleDatabase, originalHandle, handleParaglide);
