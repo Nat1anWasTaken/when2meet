@@ -59,7 +59,7 @@ const handleParaglide: Handle = ({ event, resolve }) =>
     });
 
 const handleDatabase: Handle = async ({ event, resolve }) => {
-    const connection = createRequestDatabase();
+    const connection = createRequestDatabase(event.platform);
 
     try {
         return await runWithDatabase(connection.db, () => resolve(event));

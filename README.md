@@ -74,15 +74,19 @@ The app uses `@sveltejs/adapter-cloudflare` and is configured for Cloudflare Pag
 - Build command: `pnpm build`
 - Build output directory: `.svelte-kit/cloudflare`
 - Compatibility flags: `nodejs_compat`
+- A `HYPERDRIVE` binding for PostgreSQL. Hosts using a private CA such as Aiven must upload their project CA certificate to Cloudflare and configure Hyperdrive with `verify-full`, because Workers cannot trust a custom CA on direct `cloudflare:sockets` connections. The Hyperdrive connection string is used at runtime when the binding is present.
 
-Set the same environment variables listed above on the Pages project for both Production and Preview, with `BETTER_AUTH_URL` set to the public URL (for example `https://when2meet.app`). Runtime secrets are read with `$env/dynamic/private`, so they do not need to be present at build time.
+Set the same environment variables listed above on the Pages project for both Production and Preview, with `BETTER_AUTH_URL` set to the public URL (for example `https://when2meet.app`). Runtime secrets are read with `$env/dynamic/private`, so they do not need to be present at build time. `DATABASE_URL` is also read as a fallback for local development without a Hyperdrive binding.
 
-To test the built Worker locally with Wrangler, create `.dev.vars` with the same variables (suitable for local testing) and run:
+To test the built Worker locally with Wrangler, start a local PostgreSQL database and expose it to the local Hyperdrive binding:
 
 ```bash
+export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE="postgres://postgres:postgres@localhost:5432/when2meet"
 pnpm build
 pnpm exec wrangler pages dev .svelte-kit/cloudflare
 ```
+
+Create `.dev.vars` with the remaining variables (for example `BETTER_AUTH_URL=http://localhost:8788` and local OAuth credentials). Without a Hyperdrive binding, the app falls back to `DATABASE_URL`.
 
 The database client is created per request, so each Cloudflare Workers isolate connects to PostgreSQL on demand.
 

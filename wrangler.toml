@@ -2,3 +2,7 @@ name = "when2meet"
 compatibility_date = "2026-12-31"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = ".svelte-kit/cloudflare"
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "8bccdd0a3b844838815ba866430c16d4"

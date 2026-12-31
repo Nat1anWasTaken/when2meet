@@ -12,6 +12,11 @@ declare global {
             ctx?: {
                 waitUntil(promise: Promise<unknown>): void;
             };
+            env?: {
+                HYPERDRIVE?: {
+                    connectionString: string;
+                };
+            };
         }
     }
 }
