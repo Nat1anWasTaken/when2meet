@@ -146,7 +146,7 @@ importers:
         version: 4.3.4(picomatch@4.0.3)(svelte@5.43.12)(typescript@5.9.3)
       svelte-sonner:
         specifier: ^1.0.5
-        version: 1.0.6(svelte@5.43.12)
+        version: 1.2.3(svelte@5.43.12)
       tailwind-merge:
         specifier: ^3.3.1
         version: 3.4.0
@@ -3112,11 +3112,6 @@ packages:
     peerDependencies:
       svelte: ^5.7.0
 
-  runed@0.28.0:
-    resolution: {integrity: sha512-k2xx7RuO9hWcdd9f+8JoBeqWtYrm5CALfgpkg2YDB80ds/QE4w0qqu34A7fqiAwiBBSBQOid7TLxwxVC27ymWQ==}
-    peerDependencies:
-      svelte: ^5.7.0
-
   runed@0.35.1:
     resolution: {integrity: sha512-2F4Q/FZzbeJTFdIS/PuOoPRSm92sA2LhzTnv6FXhCoENb3huf5+fDuNOg1LNvGOouy3u/225qxmuJvcV3IZK5Q==}
     peerDependencies:
@@ -3275,8 +3270,8 @@ packages:
       svelte:
         optional: true
 
-  svelte-sonner@1.0.6:
-    resolution: {integrity: sha512-cOB6fKVPnJ/wuqHV4dqoTJ/l/g7n3V8goUHqnhIV2wyv55DdoCI1D3VQSBIs7Iy8pkH5ZaNPB8T53jFfXE/6og==}
+  svelte-sonner@1.2.3:
+    resolution: {integrity: sha512-SjQaDI/k6L/ordD2w84XOkGv3kaZwyGRsJzR+lHW097/aJCaydvp63VblMTFsrakm58BxRjUSySK/BWH9jdY1Q==}
     peerDependencies:
       svelte: ^5.0.0
 
@@ -6123,11 +6118,6 @@ snapshots:
       esm-env: 1.2.2
       svelte: 5.43.12
 
-  runed@0.28.0(svelte@5.43.12):
-    dependencies:
-      esm-env: 1.2.2
-      svelte: 5.43.12
-
   runed@0.35.1(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12):
     dependencies:
       dequal: 2.0.3
@@ -6332,9 +6322,8 @@ snapshots:
     optionalDependencies:
       svelte: 5.43.12
 
-  svelte-sonner@1.0.6(svelte@5.43.12):
+  svelte-sonner@1.2.3(svelte@5.43.12):
     dependencies:
-      runed: 0.28.0(svelte@5.43.12)
       svelte: 5.43.12
 
   svelte-toolbelt@0.10.6(@sveltejs/kit@2.48.5(@opentelemetry/api@1.9.1)(@sveltejs/vite-plugin-svelte@6.2.1(supports-color@7.2.0)(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12)(vite@7.2.2(@types/node@22.19.1)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.20.6)))(svelte@5.43.12):
